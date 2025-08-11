@@ -1,0 +1,113 @@
+trigger:
+
+  branches:
+    include:
+      - feature/afterdemo-merge-jobs-quotes
+
+variables:
+  # Build
+  dockerRegistryServiceConnection: 'CPORTAL_DOCKERCONNECTION'
+  imageRepository:                 'cportal-apis-repo'
+  #dockerfilePath:                  '$(Build.SourcesDirectory)/Dockerfile'
+  dockerfilePath:                  'src/services/Tbco.CPortal.Service/Tbco.CPortal.Service.Presentation/Dockerfile'
+  tag:                             '$(Build.BuildId)'  # Unique tag for the image
+
+  # ACR name and repo
+  acr_name: 'cportalprodes1acr'
+  acr_repo: 'cportal-apis-repo'
+  
+
+  # DEV
+  dev_service_connection:          'CPORTAL_DEV_SC'
+  dev_container_app_name:          'cportal-apis-dev-es1-ca'
+  dev_resource_group:              'cportal-dev-es1-rg'
+
+  # QA
+  qa_service_connection:          'CPORTAL_QA_SC'
+  qa_container_app_name:          'cportal-apis-qa-es1-ca'
+  qa_resource_group:              'cportal-qa-es1-rg'
+
+  # PROD
+  prod_service_connection:          'CPORTAL_PROD_SC'
+  prod_container_app_name:          'cportal-apis-prod-es1-ca'
+  prod_resource_group:              'cportal-prod-es1-rg'
+
+name: '$(BuildDefinitionName)_$(SourceBranchName)_$(Build.BuildId)'  
+
+stages:
+  - stage: Build
+    displayName: Build and publish stage
+    jobs:
+      - job: BuildPush
+        displayName: Build and Push Docker Image to ACR in Prod
+        pool:
+          vmImage: 'ubuntu-latest'
+        steps:
+
+          # - task: Docker@2
+          #   displayName: 'Login to ACR'
+          #   inputs:
+          #     command: login
+          #     containerRegistry: $(dockerRegistryServiceConnection)
+
+          # - script: |
+          #     docker build -f src/services/Tbco.CPortal.Service/Tbco.CPortal.Service.Presentation/Dockerfile -t $(imageRepository):api-$(Build.BuildId) .
+          #   displayName: Build Docker Image
+
+          # - task: Docker@2
+          #   displayName: 'Login to ACR'
+          #   inputs:
+          #     command: login
+          #     containerRegistry: $(dockerRegistryServiceConnection)
+
+          # - script: |
+          #     docker push cportalprodes1acr.azurecr.io/cportal-apis-repo:api-$(Build.BuildId)
+          #   displayName: Push Docker Image
+          
+          - task: Docker@2
+            displayName: "Build Image"
+            inputs:
+              containerRegistry: $(dockerRegistryServiceConnection)
+              repository: $(imageRepository)
+              command: buildAndPush
+              buildContext: .
+              Dockerfile: $(dockerfilePath)
+              tags: api-$(Build.BuildId)
+
+  - stage: DeployToDev
+    dependsOn: Build
+    jobs:
+      - deployment: DeployDev
+        displayName: Deploy Image to Dev Container App
+        environment: DEV
+        pool:
+          vmImage: 'ubuntu-latest'
+        strategy:
+          runOnce:
+            deploy:  
+              steps:
+                - task: AzureContainerApps@1
+                  inputs:
+                    azureSubscription: $(dev_service_connection)
+                    containerAppName: $(dev_container_app_name)
+                    resourceGroup: $(dev_resource_group)
+                    imageToDeploy: '$(acr_name).azurecr.io/$(acr_repo):api-$(Build.BuildId)'
+
+  - stage: DeployToQA
+    dependsOn: DeployToDev
+    jobs:
+      - deployment: DeployQA
+        displayName: Deploy Image to QA Container App
+        environment: DEV
+        pool:
+          vmImage: 'ubuntu-latest'
+        strategy:
+          runOnce:
+            deploy:  
+              steps:
+                - task: AzureContainerApps@1
+                  inputs:
+                    azureSubscription: $(qa_service_connection)
+                    containerAppName: $(qa_container_app_name)
+                    resourceGroup: $(qa_resource_group)
+                    imageToDeploy: '$(acr_name).azurecr.io/$(acr_repo):api-$(Build.BuildId)'

@@ -1,0 +1,49 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35327.3
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Tbco.CPortal.Service.Presentation", "services\Tbco.CPortal.Service\Tbco.CPortal.Service.Presentation\Tbco.CPortal.Service.Presentation.csproj", "{E065B1EB-940B-47AE-964F-1FD20F78D419}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Tbco.CPortal.Service.Common", "services\Tbco.CPortal.Service\Tbco.CPortal.Service.Common\Tbco.CPortal.Service.Common.csproj", "{7AA0C7EC-AA72-4846-A665-0B42F4A100FC}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Tbco.CPortal.Service.Application", "services\Tbco.CPortal.Service\Tbco.CPortal.Service.Application\Tbco.CPortal.Service.Application.csproj", "{5FC9D56A-8C4F-43BF-9C8D-A4EBD905B5DE}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Tbco.CPortal.Service.Infrastructure", "services\Tbco.CPortal.Service\Tbco.CPortal.Service.Infrastructure\Tbco.CPortal.Service.Infrastructure.csproj", "{9F952867-198D-4BE3-8B88-F9D913D5486D}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Tbco.CPortal.Service.Domain", "services\Tbco.CPortal.Service\Tbco.CPortal.Service.Domain\Tbco.CPortal.Service.Domain.csproj", "{14F3F3EF-9702-4CE8-AB7B-D16CDA944162}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E065B1EB-940B-47AE-964F-1FD20F78D419}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E065B1EB-940B-47AE-964F-1FD20F78D419}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E065B1EB-940B-47AE-964F-1FD20F78D419}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E065B1EB-940B-47AE-964F-1FD20F78D419}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7AA0C7EC-AA72-4846-A665-0B42F4A100FC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7AA0C7EC-AA72-4846-A665-0B42F4A100FC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7AA0C7EC-AA72-4846-A665-0B42F4A100FC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7AA0C7EC-AA72-4846-A665-0B42F4A100FC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5FC9D56A-8C4F-43BF-9C8D-A4EBD905B5DE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5FC9D56A-8C4F-43BF-9C8D-A4EBD905B5DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5FC9D56A-8C4F-43BF-9C8D-A4EBD905B5DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5FC9D56A-8C4F-43BF-9C8D-A4EBD905B5DE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9F952867-198D-4BE3-8B88-F9D913D5486D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9F952867-198D-4BE3-8B88-F9D913D5486D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9F952867-198D-4BE3-8B88-F9D913D5486D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9F952867-198D-4BE3-8B88-F9D913D5486D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{14F3F3EF-9702-4CE8-AB7B-D16CDA944162}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{14F3F3EF-9702-4CE8-AB7B-D16CDA944162}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{14F3F3EF-9702-4CE8-AB7B-D16CDA944162}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{14F3F3EF-9702-4CE8-AB7B-D16CDA944162}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {068B16EA-F2E7-4F92-BDB5-EE27271E51FC}
+	EndGlobalSection
+EndGlobal
